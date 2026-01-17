@@ -48,9 +48,7 @@ public class Util {
                 settings.put(Environment.HBM2DDL_AUTO, "none");
 
                 configuration.setProperties(settings);
-
                 configuration.addAnnotatedClass(User.class);
-
                 ServiceRegistry serviceRegistry = new StandardServiceRegistryBuilder()
                         .applySettings(configuration.getProperties()).build();
 
