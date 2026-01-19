@@ -13,24 +13,8 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class Util {
-    private static final String URL = "jdbc:mysql://localhost:3306/mydbtest";
-    private static final String USER = "root";
-    private static final String PASSWORD = "root";
-    private static Connection connection = null;
-    private static SessionFactory sessionFactory;
 
-    public static Connection getConnection() {
-        if (connection == null) {
-            try {
-                connection = DriverManager.getConnection(URL, USER, PASSWORD);
-                System.out.println("Успешное подключение к БД!");
-            } catch (SQLException e) {
-                System.err.println("Ошибка подключения: " + e.getMessage());
-                e.printStackTrace();
-            }
-        }
-        return connection;
-    }
+    private static SessionFactory sessionFactory;
 
     public static SessionFactory getSession() {
         if (sessionFactory == null) {
